@@ -2,10 +2,9 @@
 
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import { Highlight, themes } from 'prism-react-renderer';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
-import { nightOwl } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
 import { Check, Copy, File } from 'lucide-react';
 import JavascriptIcon from './icons/javascript';
@@ -34,54 +33,6 @@ interface CodeBlockProps {
   defaultTitle?: string;
   className?: string;
 }
-
-const lightTheme = {
-  ...nightOwl,
-  'pre[class*="language-"]': {
-    ...nightOwl['pre[class*="language-"]'],
-    background: 'transparent',
-  },
-  'code[class*="language-"]': {
-    ...nightOwl['code[class*="language-"]'],
-    color: 'hsl(var(--foreground))',
-  },
-  comment: {
-    color: 'hsl(var(--muted-foreground))',
-    fontStyle: 'italic',
-  },
-  punctuation: {
-    color: 'hsl(var(--foreground))',
-  },
-  property: {
-    color: '#0550FF',
-  },
-  string: {
-    color: '#14532D',
-  },
-  keyword: {
-    color: '#9333EA',
-  },
-  function: {
-    color: '#E45C3A',
-  },
-  boolean: {
-    color: '#9333EA',
-  },
-  number: {
-    color: '#9333EA',
-  },
-  operator: {
-    color: 'hsl(var(--foreground))',
-  },
-};
-
-const darkTheme = {
-  ...nightOwl,
-  'pre[class*="language-"]': {
-    ...nightOwl['pre[class*="language-"]'],
-    background: 'transparent',
-  },
-};
 
 export function CodeBlock({ files, defaultTitle, className }: CodeBlockProps) {
   const [activeTitle, setActiveTitle] = useState(defaultTitle || files[0]?.title);
@@ -140,18 +91,28 @@ export function CodeBlock({ files, defaultTitle, className }: CodeBlockProps) {
         </Button>
       </div>
       <div className="h-full overflow-auto">
-        <SyntaxHighlighter
-          language={language}
-          style={document.documentElement.classList.contains('dark') ? darkTheme : lightTheme}
-          customStyle={{
-            margin: 0,
-            padding: '1rem',
-            background: 'transparent',
-            fontSize: '0.9rem',
-          }}
-        >
-          {code}
-        </SyntaxHighlighter>
+        <Highlight theme={themes.nightOwl} code={code} language={language}>
+          {({ className, style, tokens, getLineProps, getTokenProps }) => (
+            <pre
+              className={className}
+              style={{
+                ...style,
+                margin: 0,
+                padding: '1rem',
+                background: 'transparent',
+                fontSize: '0.9rem',
+              }}
+            >
+              {tokens.map((line, i) => (
+                <div key={i} {...getLineProps({ line, key: i })}>
+                  {line.map((token, key) => (
+                    <span key={key} {...getTokenProps({ token, key })} />
+                  ))}
+                </div>
+              ))}
+            </pre>
+          )}
+        </Highlight>
       </div>
     </div>
   );

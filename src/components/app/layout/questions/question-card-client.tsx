@@ -2,7 +2,7 @@
 
 import { cn } from '@/lib/utils';
 import type { Question } from '@/types';
-import { uniqueId } from 'lodash';
+import { uniqueId } from '@/utils/common';
 
 export default function QuestionCardClient({
   children,

@@ -1,7 +1,7 @@
 'use server';
 import { revalidateTag } from 'next/cache';
 
-import { uniqueId } from 'lodash';
+import { uniqueId } from '@/utils/common';
 import { createUserMissionRecords } from '../daily-missions/create-user-missions-record';
 import { sendStudyPathCompleteEmail } from '../study-paths/send-path-complete-email';
 

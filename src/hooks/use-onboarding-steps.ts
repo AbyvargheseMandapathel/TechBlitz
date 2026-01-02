@@ -6,6 +6,7 @@ import { useOnboardingContext } from '@/contexts/onboarding-context';
 import { updateUser } from '@/actions/user/authed/update-user';
 import { createCouponOnSignup } from '@/actions/user/account/create-coupon';
 import { sendWelcomeEmail } from '@/actions/misc/send-welcome-email';
+import { toast } from 'sonner';
 
 export const STEPS = {
   USER_DETAILS: 'USER_DETAILS', // get the users info
@@ -143,9 +144,14 @@ export function useOnboardingSteps() {
 
         // if this is false, we need to create a coupon and send the welcome email
         if (!user.hasCreatedCustomSignupCoupon) {
-          const coupon = await createCouponOnSignup();
-          // send the welcome email
-          await sendWelcomeEmail(serverUser, coupon?.name ?? '');
+          try {
+            const coupon = await createCouponOnSignup();
+            // send the welcome email
+            await sendWelcomeEmail(serverUser, coupon?.name ?? '');
+          } catch (error) {
+            console.error('Failed to create coupon or send welcome email:', error);
+            // proceed anyway
+          }
         }
 
         setCurrentStepState(stepConfig[STEPS.USER_DETAILS].next as StepKey);
@@ -183,6 +189,7 @@ export function useOnboardingSteps() {
       }
     } catch (error) {
       console.error('Error during continue:', error);
+      toast.error('An error occurred. Please try again.');
     } finally {
       setIsLoading(false);
     }

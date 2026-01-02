@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import CodeDisplay from '@/components/app/layout/question-single/code-snippet';
 import { useQuestionSingle } from '@/contexts/question-single-context';
-import { capitalize } from 'lodash';
+import { capitalize } from '@/utils/common';
 
 export default function CodeDisplayWrapper() {
   const { prefilledCodeSnippet, user, question, answerHelp } = useQuestionSingle();

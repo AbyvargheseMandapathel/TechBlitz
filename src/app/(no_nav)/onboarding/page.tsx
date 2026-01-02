@@ -2,6 +2,7 @@ import Logo from '@/components/ui/logo';
 import StarsBackground from '@/components/ui/stars-background';
 
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { UserOnboardingContextProvider } from '@/contexts/onboarding-context';
 import OnboardingForm from '@/components/app/onboarding/onboarding-form';
 import { useUserServer } from '@/hooks/use-user-server';
@@ -12,6 +13,10 @@ export const metadata = {
 
 export default async function OnboardingPage() {
   const [user] = await Promise.all([useUserServer()]);
+
+  if (!user) {
+    return redirect('/login');
+  }
 
   return (
     <div className="relative container">

@@ -19,6 +19,30 @@ export default function OnboardingPricing() {
 
   const products = getPlans(user, true, billingPeriod);
 
+  if (process.env.NODE_ENV === 'development') {
+    return (
+      <CardHeader>
+        <div className="flex flex-col items-center gap-y-4 mb-3">
+          <motion.h1
+            className="text-4xl flex flex-col items-center font-medium bg-gradient-to-r from-white to-gray-400 bg-clip-text text-transparent text-center"
+            variants={itemVariants}
+          >
+            Development Mode
+          </motion.h1>
+          <div className="text-center text-white py-8 px-4 border border-yellow-500/50 bg-yellow-500/10 rounded-lg mt-2 max-w-lg mx-auto">
+            <p className="text-lg font-semibold mb-2 text-yellow-500">Stripe Interaction Disabled</p>
+            <p className="text-gray-300 text-sm mb-1">
+              To prevent errors without valid Stripe keys, pricing cards are hidden.
+            </p>
+            <p className="text-gray-300 text-sm">
+              Please click <span className="font-bold text-white">Continue</span> below to proceed.
+            </p>
+          </div>
+        </div>
+      </CardHeader>
+    );
+  }
+
   return (
     <>
       <CardHeader>

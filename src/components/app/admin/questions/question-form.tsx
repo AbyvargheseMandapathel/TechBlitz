@@ -15,6 +15,7 @@ import {
 import { Switch } from '@/components/ui/switch';
 import { Questions, QuestionDifficulty, QuestionType } from '@prisma/client';
 import { updateQuestion } from '@/actions/questions/update-question';
+import { createQuestion } from '@/actions/questions/create-question';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 
@@ -65,8 +66,13 @@ export default function QuestionForm({ initialData, isEditing = false }: Questio
           toast.error(result.error || 'Failed to update question');
         }
       } else {
-        // TODO: Implement create question action
-        toast.error('Create question functionality coming soon');
+        const result = await createQuestion(formData);
+        if (result.success) {
+          toast.success('Question created successfully');
+          router.push('/admin/questions/list');
+        } else {
+          toast.error(result.error || 'Failed to create question');
+        }
       }
     } catch (error) {
       toast.error('An error occurred while saving the question');

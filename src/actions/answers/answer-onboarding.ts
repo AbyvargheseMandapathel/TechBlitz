@@ -20,16 +20,38 @@ export const answerOnboardingQuestions = async (
     throw new Error('User not found');
   }
 
-  // add the answers to the db
-  const answers = await prisma.answers.createMany({
-    data: questionUids.map((questionUid, index) => ({
+  // Ensure questions exist in the db before creating answers
+  const existingQuestions = await prisma.questions.findMany({
+    where: {
+      uid: {
+        in: questionUids,
+      },
+    },
+    select: {
+      uid: true,
+    },
+  });
+
+  const existingQuestionUids = new Set(existingQuestions.map((q) => q.uid));
+
+  const answersToCreate = questionUids
+    .map((questionUid, index) => ({
       questionUid,
       userAnswerUid: null,
       userUid: user.uid,
       correctAnswer: correctAnswers[index],
       timeTaken: 0,
-      difficulty: 'EASY',
-    })),
+      difficulty: 'EASY' as const,
+    }))
+    .filter((a) => existingQuestionUids.has(a.questionUid));
+
+    if (answersToCreate.length === 0) {
+      return [];
+    }
+
+  // add the answers to the db
+  const answers = await prisma.answers.createMany({
+    data: answersToCreate,
   });
 
   // increment the users streak

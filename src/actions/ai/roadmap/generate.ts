@@ -8,7 +8,7 @@ import { generateRoadmapResponse } from './utils/generate-roadmap';
 import { revalidateTag } from 'next/cache';
 import type { QuestionDifficulty } from '@/types';
 import { getUser } from '@/actions/user/authed/get-user';
-import { uniqueId } from 'lodash';
+import { uniqueId } from '@/utils/common';
 import { createOrFetchUserRoadmap } from '@/actions/roadmap/create-or-fetch-user-roadmap';
 
 interface RoadmapQuestion {

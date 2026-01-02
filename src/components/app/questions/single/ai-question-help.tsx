@@ -11,7 +11,7 @@ import { Send, Infinity } from 'lucide-react';
 import { Tooltip, TooltipTrigger, TooltipProvider, TooltipContent } from '@/components/ui/tooltip';
 
 import { motion } from 'framer-motion';
-import { capitalize } from 'lodash';
+import { capitalize } from '@/utils/common';
 
 import { DefaultRoadmapQuestions } from '@prisma/client';
 import type { Question, UserRecord, RoadmapUserQuestions } from '@/types';

@@ -4,7 +4,7 @@ import React, { useState, memo, useEffect } from 'react';
 import { Editor, useMonaco } from '@monaco-editor/react';
 import LoadingSpinner from '@/components/ui/loading';
 import { useQuestionSingle } from '@/contexts/question-single-context';
-import { capitalize } from 'lodash';
+import { capitalize } from '@/utils/common';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CODING_FACTS } from '@/utils/constants';
 import { useLocalStorage } from '@/hooks/use-local-storage';

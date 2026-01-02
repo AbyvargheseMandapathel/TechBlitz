@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Editor } from '@monaco-editor/react';
-import { capitalize } from 'lodash';
+import { capitalize } from '@/utils/common';
 import type { z } from 'zod';
 import type { answerHelpSchema } from '@/lib/zod/schemas/ai/answer-help';
 import type { Question, RoadmapUserQuestions, UserRecord } from '@/types';

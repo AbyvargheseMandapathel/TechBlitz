@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { shuffle } from 'lodash';
+import { shuffle } from '@/utils/common';
 import { ChevronUp, ChevronDown, ChevronRight, Minus } from 'lucide-react';
 
 interface LeaderboardItem {

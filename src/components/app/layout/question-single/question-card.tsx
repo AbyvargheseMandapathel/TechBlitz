@@ -28,7 +28,7 @@ import type { UserRecord, Question } from '@/types';
 import { useQuestionSingle } from '@/contexts/question-single-context';
 
 // utils
-import { capitalize } from 'lodash';
+import { capitalize } from '@/utils/common';
 
 export default function QuestionCard(opts: {
   // optional as this is not required to render the card
