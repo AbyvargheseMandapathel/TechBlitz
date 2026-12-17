@@ -136,3 +136,46 @@ You can view our security policy [here](https://github.com/techblitzdev/TechBlit
 ## License
 
 [Apache-2.0](http://www.apache.org/licenses/)
+
+<!-- openbot-details -->
+## Detailed overview
+
+- **Main language:** not detected
+- **Key dependencies:** @ai-sdk/anthropic, @ai-sdk/openai, @ai-sdk/react, @anthropic-ai/sdk, @hookform/resolvers, @mantine/core, @mantine/dates, @mdx-js/loader, @mdx-js/react, @million/lint, @monaco-editor/react, @next/bundle-analyzer
+- **Last updated:** 2026-01-02
+- **License:** Apache License 2.0
+
+### Project structure
+
+- `.cursorrules`
+- `.env.example`
+- `.eslintrc.json`
+- `.github/`
+- `.gitignore`
+- `.npmrc`
+- `.prettierignore`
+- `.prettierrc`
+- `.storybook/`
+- `.vscode/`
+- `CONTRIBUTING.md`
+- `LICENSE`
+- `SECURITY.MD`
+- `components.json`
+- `content-collections.ts`
+- `next.config.js`
+- `package.json`
+- `postcss.config.mjs`
+- `prisma/`
+- `src/`
+- `supabase/`
+- `tailwind.config.ts`
+- `tsconfig.json`
+- `vercel.json`
+- `vitest.config.ts`
+
+### Getting started
+
+```bash
+npm install
+npm start
+```
